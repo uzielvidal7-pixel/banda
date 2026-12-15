@@ -1,0 +1,31 @@
+<header>
+  <h1>{{ n.nombre }}</h1>
+  <p>{{ n.frase }}</p>
+  <a class="boton" [href]="whatsapp" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+</header>
+
+<main>
+  <section>
+    <h2>Horarios</h2>
+    @for (h of n.horarios; track h.dias) {
+      <div class="fila"><span>{{ h.dias }}</span><strong>{{ h.horas }}</strong></div>
+    }
+  </section>
+
+  <section>
+    <h2>Costos</h2>
+    @for (p of n.planes; track p.nombre) {
+      <div class="fila">
+        <span>{{ p.nombre }}<small>{{ p.detalle }}</small></span>
+        <strong>${{ p.precio }} MXN</strong>
+      </div>
+    }
+  </section>
+
+  <section>
+    <h2>Contáctanos</h2>
+    <p>Teléfono: <a [href]="'tel:' + n.contacto.telefono">{{ n.contacto.telefono }}</a></p>
+    <p>Correo: <a [href]="'mailto:' + n.contacto.correo">{{ n.contacto.correo }}</a></p>
+    <p>Dirección: {{ n.contacto.direccion }}</p>
+  </section>
+</main>
