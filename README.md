@@ -21,3 +21,4 @@ Crea un repositorio vacío en GitHub y ejecuta:
 
     git remote add origin URL_DE_TU_REPOSITORIO
     git push -u origin main
+"# banda" 
